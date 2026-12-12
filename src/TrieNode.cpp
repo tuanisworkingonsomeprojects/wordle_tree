@@ -14,7 +14,7 @@ unsigned char TrieNode::getValue() {
     return _value;
 }
 
-std::unordered_map<unsigned char, TrieNode*> TrieNode::getNextNodes() {
+const std::unordered_map<unsigned char, TrieNode*>& TrieNode::getNextNodes() const {
     return _nextNodes;
 }
 

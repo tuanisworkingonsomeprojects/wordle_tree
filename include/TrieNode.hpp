@@ -17,8 +17,12 @@ class TrieNode {
     public:
         TrieNode(): _value('\0'), _isBegginingOfWord(false), _isEndOfWord(false), _nextNodes(), _parent(nullptr) {}
     
-        TrieNode(const unsigned char value, const bool isEndOfWord): _value(value), _isBegginingOfWord(false), _isEndOfWord(isEndOfWord), _nextNodes(), _parent(nullptr) {}
-        TrieNode(const unsigned char value, const bool isBegginingOfWord, const bool isEndOfWord): _value(value), _isBegginingOfWord(isBegginingOfWord), _isEndOfWord(isEndOfWord), _nextNodes(), _parent(nullptr) {}
+        
+        TrieNode(
+            const unsigned char value, 
+            const bool          isBegginingOfWord, 
+            const bool          isEndOfWord
+        ): _value(value), _isBegginingOfWord(isBegginingOfWord), _isEndOfWord(isEndOfWord), _nextNodes(), _parent(nullptr) {}
 
         void setValue(const unsigned char value);
         void setNextNodes(std::unordered_map<unsigned char, TrieNode*> nextNodes);
