@@ -12,10 +12,13 @@ class DiskDirtySlot {
 
     public:
         DiskDirtySlot(uint64_t offset, uint32_t size): _offset(offset), _size(size), _next(nullptr), _prev(nullptr) {}
+
         uint64_t getOffset() const { return _offset; }
-        uint32_t getSize() const { return _size; }
+        uint32_t getSize()   const { return _size; }
+
         DiskDirtySlot* getNext() const { return _next; }
         DiskDirtySlot* getPrev() const { return _prev; }
+
         void setNext(DiskDirtySlot* next) { _next = next; }
         void setPrev(DiskDirtySlot* prev) { _prev = prev; } 
         void setOffset(uint64_t offset) { _offset = offset; }
@@ -36,7 +39,7 @@ class SpaceAllocResponse {
 
         // The second "const" means that calling this function will not modify the relocationMap, and the first "const" means that the returned reference cannot be used to modify the relocationMap. 
         // This is a common practice to ensure that the internal state of an object is not modified unexpectedly.
-        const std::unordered_map<unsigned char, std::pair<uint64_t, uint64_t>>& getRelocationMap()   const { return relocationMap; }
+        const std::unordered_map<unsigned char, std::pair<uint64_t, uint64_t>>& getRelocationMap() const { return relocationMap; }
         
 };
 
@@ -55,7 +58,7 @@ class FileManager {
         }
 
         std::string getFilePath() const { return _filePath; }
-        std::ifstream& getFileStream() { return _fileStream; }
+        std::ifstream& getFileStream()  { return _fileStream; }
 
 
 
