@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/nguyentuan/Mirror/Start Up/wordle_tree/src/main'
+relocations:     []
+...
