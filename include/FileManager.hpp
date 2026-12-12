@@ -31,9 +31,13 @@ class SpaceAllocResponse {
     public:
         SpaceAllocResponse(bool needsCompaction, std::unordered_map<unsigned char, std::pair<uint64_t, uint64_t>> relocationMap, uint64_t offset): _needsCompaction(needsCompaction), relocationMap(relocationMap), _offset(offset) {}
 
-        bool                                                                    getNeedsCompaction() const { return _needsCompaction; }
-        const std::unordered_map<unsigned char, std::pair<uint64_t, uint64_t>>& getRelocationMap() const { return relocationMap; }
-        uint64_t                                                                getOffset() const { return _offset; }
+        bool     getNeedsCompaction() const { return _needsCompaction; }
+        uint64_t getOffset()          const { return _offset; }
+
+        // The second "const" means that calling this function will not modify the relocationMap, and the first "const" means that the returned reference cannot be used to modify the relocationMap. 
+        // This is a common practice to ensure that the internal state of an object is not modified unexpectedly.
+        const std::unordered_map<unsigned char, std::pair<uint64_t, uint64_t>>& getRelocationMap()   const { return relocationMap; }
+        
 };
 
 
