@@ -21,8 +21,8 @@ class DiskDirtySlot {
 
         void setNext(DiskDirtySlot* next) { _next = next; }
         void setPrev(DiskDirtySlot* prev) { _prev = prev; } 
-        void setOffset(uint64_t offset) { _offset = offset; }
-        void setSize(uint32_t size) { _size = size; }
+        void setOffset(uint64_t offset)   { _offset = offset; }
+        void setSize(uint32_t size)       { _size = size; }
 };
 
 class SpaceAllocResponse {
